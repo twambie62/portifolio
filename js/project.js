@@ -30,21 +30,36 @@
     document.addEventListener('DOMContentLoaded', function () {
         const topbar = document.querySelector('.project-topbar');
 
-        // ── Back button (circle + "Projects"): hover state together, click goes home ──
+        // ── Back button (circle + "Projects"): hover state together, click goes back ──
         if (topbar) {
             const circle = topbar.querySelector('.circle');
             const text   = topbar.querySelector('.project-text');
 
             function setHover()   { topbar.classList.add('hovering'); }
             function clearHover() { topbar.classList.remove('hovering'); }
-            function goHome(e) {
+            // Works like the browser's Back button, so you land where you were (same
+            // scroll position, no intro). Only if there is nothing on this site to go
+            // back to — the page was opened directly or from another site — does it
+            // open the home page's Projects section instead.
+            function goBack(e) {
                 if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
-                window.location.href = '../index.html';
+                let cameFromThisSite = !document.referrer; // no referrer (e.g. local files): trust the history
+                try {
+                    if (document.referrer) cameFromThisSite = new URL(document.referrer).origin === window.location.origin;
+                } catch (err) { /* ignore */ }
+                if (window.history.length > 1 && cameFromThisSite) {
+                    window.history.back();
+                } else {
+                    window.location.href = '../index.html#projects';
+                }
             }
+            // the HTML also has inline onclick/onkeydown="history.back()" on the circle;
+            // clear them so a click doesn't go back twice
+            if (circle) { circle.onclick = null; circle.onkeydown = null; }
             function keyActivate(e) {
                 if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
                     e.preventDefault();
-                    goHome(e);
+                    goBack(e);
                 }
             }
             [circle, text].forEach(el => {
@@ -53,7 +68,7 @@
                 el.addEventListener('mouseleave', clearHover);
                 el.addEventListener('focus',      setHover);
                 el.addEventListener('blur',       clearHover);
-                el.addEventListener('click',      goHome);
+                el.addEventListener('click',      goBack);
                 el.addEventListener('keydown',    keyActivate);
             });
         }

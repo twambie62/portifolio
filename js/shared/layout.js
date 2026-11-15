@@ -74,6 +74,8 @@
                 setMenuOpen(false);
                 if (!isHome) return;
                 e.preventDefault();
+                // Home goes to the very top of the page, not to the top of <main>
+                if (link.getAttribute('href') === '#home') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
                 const target = document.querySelector(link.getAttribute('href'));
                 if (target) target.scrollIntoView({ behavior: 'smooth' });
             });

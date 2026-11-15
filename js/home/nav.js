@@ -18,7 +18,10 @@ const setActive = () => {
 };
 links.forEach(link => link.addEventListener('click', e => {
     e.preventDefault();
-    document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    const href = link.getAttribute('href');
+    // Home goes to the very top of the page (the #home element itself starts below the header space)
+    if (href === '#home') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
 }));
 window.addEventListener('scroll', setActive);
 setActive();
