@@ -390,8 +390,12 @@ body {
     margin-bottom: 10px;
 }
 @media (max-width: 640px) {
+    /* Same 20px padding as the project cards on phones */
+    .header-hero-img > img {
+        padding: 20px !important;
+    }
     .header-main-img {
-        padding: 48px !important;
+        padding: 20px !important;
         box-sizing: border-box !important;
         border-radius: 14px !important;
         background: #F0F0F0 !important;
