@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEUMART E-commerce Website</title>
+  <link rel="icon" href="../assets/shared/me.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Ionicons: rounded / stroked icons -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/project.css">
+  <style>
+        .header-cell img {
+            height: 100%;
+        }
+        @media (max-width: 640px) {
+            .header-row-2 {
+                gap: 10px;
+            }
+            .header-right .header-cell {
+                aspect-ratio: 1 / 1;
+            }
+            .proj-meta-value {
+                text-align: right;
+            }
+            #first-grid-media {
+                padding: 48px;
+                box-sizing: border-box !important;
+            }
+            #first-grid-media::before {
+                inset: -16px !important;
+                border-radius: 12px !important;
+                background: #F7F7F7 !important;
+            }
+            #first-grid-media img {
+                border-radius: 12px !important;
+            }
+        }
+        .screen-card .screen-media {
+            padding: 36px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+            height: 420px;
+            flex-shrink: 0;
+            background: transparent;
+        }
+        .screen-grid .screen-card:first-child {
+            height: auto;
+        }
+        .screen-grid .screen-card:first-child .screen-media,
+        #first-grid-media {
+            height: auto !important;
+            padding: 36px !important;
+            box-sizing: border-box;
+            position: relative;
+            display: block;
+        }
+        .screen-grid .screen-card:first-child .screen-media::before,
+        #first-grid-media::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 14px;
+            background: #F7F7F7;
+            z-index: 1;
+        }
+        #first-grid-media img,
+        .screen-grid .screen-card:first-child .screen-media img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        @media (max-width: 640px) {
+            .screen-grid .screen-card:first-child {
+                height: auto;
+            }
+            .screen-grid .screen-card:first-child .screen-media,
+            #first-grid-media {
+                padding: 12px !important;
+            }
+            #first-grid-media img {
+                border-radius: 12px;
+            }
+        }
+        .screen-card {
+            background: transparent;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: none;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+            height: auto;
+            align-items: stretch;
+        }
+        .screen-card .screen-media {
+            padding: 36px;
+            box-sizing: border-box;
+            display: block;
+            position: relative;
+            height: auto !important;
+            background: transparent;
+        }
+        .screen-card .screen-media::before {
+            content: "";
+            position: absolute;
+            inset: 0px;
+            border-radius: 14px;
+            background: #F7F7F7;
+            z-index: 1;
+            box-shadow: none;
+        }
+        .screen-card .screen-media img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 14px;
+            display: block;
+            position: relative;
+            z-index: 2;
+            transition: none !important;
+        }
+        .screen-card .screen-media img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 14px;
+            display: block;
+            position: relative;
+            z-index: 2;
+            transition: none !important;
+            background: transparent;
+            box-shadow: none;
+        }
+        @media (max-width: 640px) {
+            .screen-card .screen-media {
+                padding: 20px;
+            }
+            .screen-card .screen-media::before {
+                inset: 10px;
+                border-radius: 12px;
+            }
+            .screen-card .screen-media img {
+                border-radius: 12px;
+            }
+            .screen-grid {
+                gap: 0;
+            }
+        }
+        .screen-grid .screen-card:hover .screen-media img {
+            transform: none !important;
+        }
+        .screen-grid .screen-card .screen-media img {
+            transition: none !important;
+        }
+    </style>
+</head>
+<body>
+<header id="app-header"></header>
+<main class="container">
+  <div class="project-topbar">
+    <div class="circle" aria-hidden="false" role="button" tabindex="0" title="Back">
+      <ion-icon name="arrow-back-outline" class="arrow" aria-hidden="true" title="Back"></ion-icon>
+    </div>
+    <span class="project-text" tabindex="0">Projects</span>
+            <div class="top-right-actions">
+                <a class="top-tag" data-icon="website" href="https://heumart.com/" target="_blank" rel="noopener noreferrer">View Website</a>
+            </div>
+  </div>
+
+  <!-- Row 1: Title left, Tags right -->
+  <div class="header-row-1">
+    <div class="header-title">HEUMART E-commerce Website<br></div>
+    <div class="header-tags">
+      <span>UI/UX Design</span>
+      <span>Web Design</span>
+      <span>Web Development</span>
+      <span>E-commerce</span>
+    </div>
+  </div>
+
+  <!-- Header image spanning full width -->
+  <div class="header-hero-img" style="max-width:1200px; margin:0 auto 24px;">
+    <img class="header-main-img" src="../assets/projects/heumart/screens/hero-section.webp"
+         alt="HEUMART electronics page"
+         style="width:100%; padding:48px; display:block; border-radius:20px; background:#F0F0F0; box-sizing:border-box;" width="1330" height="848" />
+  </div>
+
+  <!-- Overview meta section -->
+  <div class="proj-meta-card">
+    <div class="proj-meta-col">
+      <span class="proj-meta-label">Role</span>
+      <span class="proj-meta-value">UI Designer & Developer</span>
+    </div>
+    <div class="proj-meta-col">
+      <span class="proj-meta-label">Client</span>
+      <span class="proj-meta-value">HEUMART</span>
+    </div>
+    <div class="proj-meta-col">
+      <span class="proj-meta-label">Platform</span>
+      <span class="proj-meta-value">Web</span>
+    </div>
+    <div class="proj-meta-col">
+      <span class="proj-meta-label">Year</span>
+      <span class="proj-meta-value">2026</span>
+    </div>
+  </div>
+
+  <div class="overview-title">Overview</div>
+
+  <div class="header-row-3">
+    <div class="header-description">
+      An e-commerce store selling electronics, clothes, shoes and accessories sourced from Dubai and around the world. Shoppers browse by category, filter by condition and availability, and send their cart straight to WhatsApp to order, paying a 50% deposit or in full.
+    </div>
+  </div>
+  <div class="overview-title">UI Designs</div>
+  <div class="screen-grid web-grid" style="grid-template-columns:1fr;">
+    <div class="screen-card">
+      <div class="screen-media" id="first-grid-media" data-match-image-height>
+        <img id="first-grid-img" src="../assets/projects/heumart/screens/landing-page.webp" alt="HEUMART home page" loading="lazy" width="1440" height="3485" />
+      </div>
+    </div>
+  </div>
+
+    <nav id="project-nav"></nav>
+
+</main>
+<footer id="app-footer" class="app-footer"></footer>
+<script src="../js/shared/layout.js"></script>
+<script src="../js/shared/project-nav.js"></script>
+
+<!-- GSAP for entrance animations -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="../js/shared/slide-buttons.js"></script>
+<script src="../js/shared/footer-reveal.js"></script>
+<script src="../js/project.js"></script>
+
+</body>
+</html>

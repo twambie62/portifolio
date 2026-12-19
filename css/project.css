@@ -588,6 +588,18 @@ body {
     align-items: center;
     gap: 8px;
 }
+/* Store buttons drop "View on" on phones so two of them fit on one line */
+.project-topbar .top-tag[data-icon="playstore"],
+.project-topbar .top-tag[data-icon="appstore"] { white-space: nowrap; }
+@media (max-width: 640px) {
+    .top-tag-prefix { display: none; }
+    /* Store buttons stack in a column on phones, equal width */
+    .project-topbar .top-right-actions--stack {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+}
 /* Action buttons (View Website / Code / Behance / Play Store); icons are added by js/project.js */
 .project-topbar a.top-tag {
     text-decoration: none;
